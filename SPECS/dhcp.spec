@@ -683,6 +683,9 @@ done
 %endif
 
 %changelog
+* Tue May 07 2019 CentOS Sources <bugs@centos.org> - 4.3.6-30.el8.centos
+- Apply debranding changes
+
 * Mon Dec 17 2018 Pavel Zhukov <pzhukov@redhat.com> - 12:4.3.6-30
 - Resolves: 1647786 - Recalculate renew time if it's greater than expirity time
 
