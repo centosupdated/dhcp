@@ -687,9 +687,6 @@ done
 %endif
 
 %changelog
-* Mon Aug 05 2019 CentOS Sources <bugs@centos.org> - 4.3.6-34.el8.centos
-- Apply debranding changes
-
 * Mon May 13 2019 Pavel Zhukov <pzhukov@redhat.com> - 12:4.3.6-34
 - Resolves: #1704672 - Fix crash caused by bind rebase
 
