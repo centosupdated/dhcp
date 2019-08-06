@@ -117,6 +117,7 @@ Patch75:  dhcp-4.2.5-isc-util.patch
 
 Patch76:  dhcp-isc_heap_delete.patch
 Patch77:  dhcp-handle_ctx_signals.patch
+Patch78:  dhcp-4.2.5-centos-branding.patch
 
 
 BuildRequires: autoconf
@@ -460,6 +461,7 @@ rm -rf includes/isc-dhcp
 %patch76 -p1 -b .heap-delete
 
 %patch77 -p1 -b .sig-handlers
+%patch78 -p1
 
 # Update paths in all man pages
 for page in client/dhclient.conf.5 client/dhclient.leases.5 \
@@ -741,6 +743,9 @@ done
 
 
 %changelog
+* Tue Aug 06 2019 CentOS Sources <bugs@centos.org> - 4.2.5-77.el7.centos
+- Roll in CentOS Branding
+
 * Tue May 21 2019 Pavel Zhukov <pzhukov@redhat.com> - 12:4.2.5-77
 - Resolves: #1712414 - Reset signal handlers set by isclib
 
