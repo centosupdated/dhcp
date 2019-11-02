@@ -119,6 +119,7 @@ Patch76:  dhcp-isc_heap_delete.patch
 Patch77:  dhcp-handle_ctx_signals.patch
 Patch78:  dhcp-system_time_changed.patch
 Patch79:  dhcp-close_file_in_noreplay.patch
+Patch80:  dhcp-4.2.5-centos-branding.patch
 
 BuildRequires: autoconf
 BuildRequires: automake
@@ -466,6 +467,7 @@ rm -rf includes/isc-dhcp
 %patch78 -p1 -b .monotonic
 
 %patch79 -p1 -b .close-noreplay
+%patch80 -p1
 
 
 # Update paths in all man pages
@@ -748,6 +750,9 @@ done
 
 
 %changelog
+* Sat Nov 02 2019 CentOS Sources <bugs@centos.org> - 4.2.5-79.el7.centos
+- Roll in CentOS Branding
+
 * Tue Oct  1 2019 Pavel Zhukov <pzhukov@redhat.com> - 12:4.2.5-79
 - Resolves:  #1756850 - Close FD in noreplay mode
 
