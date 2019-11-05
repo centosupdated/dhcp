@@ -16,7 +16,7 @@
 Summary:  Dynamic host configuration protocol software
 Name:     dhcp
 Version:  4.3.6
-Release:  30%{?dist}
+Release:  34%{?dist}
 # NEVER CHANGE THE EPOCH on this package.  The previous maintainer (prior to
 # dcantrell maintaining the package) made incorrect use of the epoch and
 # that's why it is at 12 now.  It should have never been used, but it was.
@@ -79,6 +79,8 @@ Patch42:  dhcp-4.3.6-options_overflow.patch
 Patch43:  dhcp-4.3.6-reference_count_overflow.patch
 Patch44:  dhcp-replay_file_limit.patch
 Patch45:  dhcp-4.2.5-expiry_before_renewal_v2.patch
+Patch46:  dhcp-dhclient_ipv6_prefix.patch
+Patch47:  dhcp-isc_heap_delete.patch
 
 BuildRequires: autoconf
 BuildRequires: automake
@@ -344,9 +346,10 @@ rm bind/bind.tar.gz
 # https://bugzilla.redhat.com/show_bug.cgi?id=1647786
 %patch45 -p1 -b .t2-expirity
 
-# DHCLIENT_DEFAULT_PREFIX_LEN  64 -> 128
-# https://bugzilla.gnome.org/show_bug.cgi?id=656610
-sed -i -e 's|DHCLIENT_DEFAULT_PREFIX_LEN 64|DHCLIENT_DEFAULT_PREFIX_LEN 128|g' includes/site.h
+%patch46 -p1 -b .ipv6-prefix
+
+# https://bugzilla.redhat.com/show_bug.cgi?id=1704672
+%patch47 -p1 -b .heap-delete
 
 # Update paths in all man pages
 for page in client/dhclient.conf.5 client/dhclient.leases.5 \
@@ -420,7 +423,8 @@ mkdir -p %{buildroot}%{dhcpconfdir}/dhclient.d
 # NetworkManager dispatcher script
 mkdir -p %{buildroot}%{_sysconfdir}/NetworkManager/dispatcher.d
 install -p -m 0755 %{SOURCE3} %{buildroot}%{_sysconfdir}/NetworkManager/dispatcher.d
-install -p -m 0755 %{SOURCE4} %{buildroot}%{_sysconfdir}/NetworkManager/dispatcher.d
+## https://bugzilla.redhat.com/show_bug.cgi?id=1685560
+install -p -m 0644 %{SOURCE4} %{buildroot}%{_sysconfdir}/NetworkManager/dispatcher.d
 
 # pm-utils script to handle suspend/resume and dhclient leases
 install -D -p -m 0755 %{SOURCE5} %{buildroot}%{_libdir}/pm-utils/sleep.d/56dhclient
@@ -683,8 +687,16 @@ done
 %endif
 
 %changelog
-* Tue May 07 2019 CentOS Sources <bugs@centos.org> - 4.3.6-30.el8.centos
-- Apply debranding changes
+* Mon May 13 2019 Pavel Zhukov <pzhukov@redhat.com> - 12:4.3.6-34
+- Resolves: #1704672 - Fix crash caused by bind rebase
+
+* Fri Mar 29 2019 Pavel Zhukov <pzhukov@redhat.com> - 12:4.3.6-33
+- Resolves: #1673946 - Change default prefix length to 128
+- Add address-prefix-lenght option to change default value
+- Fix backporting issues
+
+* Thu Mar 28 2019 Pavel Zhukov <pzhukov@redhat.com> - 12:4.3.6-31
+- Resolves: #1685560 - Drop executable flag from NM dispatcher
 
 * Mon Dec 17 2018 Pavel Zhukov <pzhukov@redhat.com> - 12:4.3.6-30
 - Resolves: 1647786 - Recalculate renew time if it's greater than expirity time
