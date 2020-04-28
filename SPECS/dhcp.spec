@@ -694,6 +694,9 @@ done
 %endif
 
 %changelog
+* Tue Apr 28 2020 CentOS Sources <bugs@centos.org> - 4.3.6-40.el8.centos
+- Apply debranding changes
+
 * Tue Nov 26 2019 Petr Menšík <pemensik@redhat.com> - 12:4.3.6-40
 - Rebuild with bind-9.11.13 again
 
