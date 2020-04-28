@@ -16,7 +16,7 @@
 Summary:  Dynamic host configuration protocol software
 Name:     dhcp
 Version:  4.3.6
-Release:  34%{?dist}
+Release:  40%{?dist}
 # NEVER CHANGE THE EPOCH on this package.  The previous maintainer (prior to
 # dcantrell maintaining the package) made incorrect use of the epoch and
 # that's why it is at 12 now.  It should have never been used, but it was.
@@ -81,6 +81,8 @@ Patch44:  dhcp-replay_file_limit.patch
 Patch45:  dhcp-4.2.5-expiry_before_renewal_v2.patch
 Patch46:  dhcp-dhclient_ipv6_prefix.patch
 Patch47:  dhcp-isc_heap_delete.patch
+Patch48:  dhcp-bind-9.11.patch
+Patch49:  dhcp-detect-system-time-jumps.patch
 
 BuildRequires: autoconf
 BuildRequires: automake
@@ -90,7 +92,7 @@ BuildRequires: openldap-devel
 BuildRequires: krb5-devel
 BuildRequires: libcap-ng-devel
 # https://fedorahosted.org/fpc/ticket/502#comment:3
-BuildRequires: bind-export-devel
+BuildRequires: bind-export-devel >= 9.11.11
 BuildRequires: systemd systemd-devel
 # dhcp-sd_notify.patch
 BuildRequires: pkgconfig(libsystemd)
@@ -350,6 +352,11 @@ rm bind/bind.tar.gz
 
 # https://bugzilla.redhat.com/show_bug.cgi?id=1704672
 %patch47 -p1 -b .heap-delete
+
+## https://bugzilla.redhat.com/show_bug.cgi?id=1762796
+%patch48 -p1 -b .isc-types
+
+%patch49 -p1 -b .time-change
 
 # Update paths in all man pages
 for page in client/dhclient.conf.5 client/dhclient.leases.5 \
@@ -687,8 +694,23 @@ done
 %endif
 
 %changelog
-* Tue Nov 05 2019 CentOS Sources <bugs@centos.org> - 4.3.6-34.el8.centos
-- Apply debranding changes
+* Tue Nov 26 2019 Petr Menšík <pemensik@redhat.com> - 12:4.3.6-40
+- Rebuild with bind-9.11.13 again
+
+* Tue Nov 26 2019 Pavel Zhukov <pzhukov@redhat.com> - 12:4.3.6-39
+- Resolves: #1757475 - Close replay files properly
+
+* Mon Nov 25 2019 Petr Menšík <pemensik@redhat.com> - 12:4.3.6-38
+- Rebuild with bind-9.11.13
+
+* Wed Nov 20 2019 Pavel Zhukov <pzhukov@redhat.com> - 12:4.3.6-36
+- Resolves: #1729211 - detect system time changes with monotonic timer
+
+* Tue Nov 19 2019 Pavel Zhukov <pzhukov@redhat.com> - 12:4.3.6-36
+- Resolves: #1757475 - fix FD leak in nonreplay mode
+
+* Tue Oct 22 2019 Pavel Zhukov <pzhukov@redhat.com> - 12:4.3.6-35
+- Rebuild with bind-9.11
 
 * Mon May 13 2019 Pavel Zhukov <pzhukov@redhat.com> - 12:4.3.6-34
 - Resolves: #1704672 - Fix crash caused by bind rebase
