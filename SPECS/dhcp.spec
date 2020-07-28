@@ -16,7 +16,7 @@
 Summary:  Dynamic host configuration protocol software
 Name:     dhcp
 Version:  4.3.6
-Release:  40%{?dist}
+Release:  41%{?dist}
 # NEVER CHANGE THE EPOCH on this package.  The previous maintainer (prior to
 # dcantrell maintaining the package) made incorrect use of the epoch and
 # that's why it is at 12 now.  It should have never been used, but it was.
@@ -694,8 +694,8 @@ done
 %endif
 
 %changelog
-* Tue Jan 21 2020 CentOS Sources <bugs@centos.org> - 4.3.6-40.el8.centos
-- Apply debranding changes
+* Mon Apr 20 2020 Artem Egorenkov <aegorenk@redhat.com> - 12:4.3.6-41
+- Rebuild with bind-9.11.18
 
 * Tue Nov 26 2019 Petr Menšík <pemensik@redhat.com> - 12:4.3.6-40
 - Rebuild with bind-9.11.13 again
