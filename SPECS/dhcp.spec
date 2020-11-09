@@ -16,7 +16,7 @@
 Summary:  Dynamic host configuration protocol software
 Name:     dhcp
 Version:  4.3.6
-Release:  41%{?dist}
+Release:  42%{?dist}
 # NEVER CHANGE THE EPOCH on this package.  The previous maintainer (prior to
 # dcantrell maintaining the package) made incorrect use of the epoch and
 # that's why it is at 12 now.  It should have never been used, but it was.
@@ -83,6 +83,7 @@ Patch46:  dhcp-dhclient_ipv6_prefix.patch
 Patch47:  dhcp-isc_heap_delete.patch
 Patch48:  dhcp-bind-9.11.patch
 Patch49:  dhcp-detect-system-time-jumps.patch
+Patch50:  dhcp-key_algorithm.patch
 
 BuildRequires: autoconf
 BuildRequires: automake
@@ -357,6 +358,9 @@ rm bind/bind.tar.gz
 %patch48 -p1 -b .isc-types
 
 %patch49 -p1 -b .time-change
+
+# https://github.com/isc-projects/dhcp/commit/e6ffc27f24321017a5ad9af3707f4e2e54bbac74
+%patch50 -p1 -b .key-alg
 
 # Update paths in all man pages
 for page in client/dhclient.conf.5 client/dhclient.leases.5 \
@@ -694,6 +698,10 @@ done
 %endif
 
 %changelog
+* Tue Oct 20 2020 Pavel Zhukov <pzhukov@redhat.com> - 12:4.3.6-42
+- Add key-algorithm support.
+- Resolves: rhbz#1883999
+
 * Mon Apr 20 2020 Artem Egorenkov <aegorenk@redhat.com> - 12:4.3.6-41
 - Rebuild with bind-9.11.18
 
