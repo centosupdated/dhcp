@@ -694,6 +694,9 @@ done
 %endif
 
 %changelog
+* Tue May 18 2021 CentOS Sources <bugs@centos.org> - 4.3.6-44.el8.centos
+- Apply debranding changes
+
 * Fri Dec 11 2020 Pavel Zhukov <pzhukov@redhat.com> - 12:4.3.6-44
 - Rebuild with new bind (#1904613)
 
