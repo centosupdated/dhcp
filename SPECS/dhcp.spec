@@ -18,7 +18,7 @@
 Summary:  Dynamic host configuration protocol software
 Name:     dhcp
 Version:  4.2.5
-Release:  82%{?dist}
+Release:  83%{?dist}.1
 # NEVER CHANGE THE EPOCH on this package.  The previous maintainer (prior to
 # dcantrell maintaining the package) made incorrect use of the epoch and
 # that's why it is at 12 now.  It should have never been used, but it was.
@@ -120,7 +120,7 @@ Patch77:  dhcp-handle_ctx_signals.patch
 Patch78:  dhcp-system_time_changed.patch
 Patch79:  dhcp-close_file_in_noreplay.patch
 Patch80:  dhcp-resize_ldap_buffer.patch
-Patch81:  dhcp-4.2.5-centos-branding.patch
+Patch81:  dhcp-statement_parser.patch
 
 BuildRequires: autoconf
 BuildRequires: automake
@@ -471,6 +471,7 @@ rm -rf includes/isc-dhcp
 
 # https://bugzilla.redhat.com/show_bug.cgi?id=1697637
 %patch80 -p1 -b .ldap-resize
+
 %patch81 -p1
 
 
@@ -754,11 +755,11 @@ done
 
 
 %changelog
-* Tue Sep 29 2020 CentOS Sources <bugs@centos.org> - 4.2.5-82.el7.centos
-- Roll in CentOS Branding
+* Thu May 27 2021 Pavel Zhukov <pzhukov@redhat.com> - 12:4.2.5-83.1
+- Fix for CVE-2021-25217
 
-* Thu Jan 23 2020 Pavel Zhukov <pzhukov@redhat.com> - 12:4.2.5-82
-- Related: #1668696 - Fix syntax error in dhclient script
+* Mon Feb 10 2020 Pavel Zhukov <pzhukov@redhat.com> - 12:4.2.5-83
+- Revert fix for 1668696
 
 * Wed Jan 22 2020 Pavel Zhukov <pzhukov@redhat.com> - 12:4.2.5-81
 - Resolves: #1668696 - Update /etc/resolv.conf in stateless mode
