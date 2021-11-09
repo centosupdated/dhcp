@@ -698,6 +698,9 @@ done
 %endif
 
 %changelog
+* Tue Nov 09 2021 CentOS Sources <bugs@centos.org> - 4.3.6-45.el8.centos
+- Apply debranding changes
+
 * Thu May 27 2021 Pavel Zhukov <pzhukov@redhat.com> - 12:4.3.6-45
 - Fix for  CVE-2021-25217
 
