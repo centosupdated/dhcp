@@ -698,6 +698,9 @@ done
 %endif
 
 %changelog
+* Tue Mar 29 2022 CentOS Sources <bugs@centos.org> - 4.3.6-47.el8.centos
+- Apply debranding changes
+
 * Tue Dec 21 2021 Petr Menšík <pemensik@redhat.com> - 12:4.3.6-47
 - Rebuilt on a new side-tag (#2022715)
 
