@@ -512,6 +512,9 @@ done
 %endif
 
 %changelog
+* Tue May 17 2022 CentOS Sources <bugs@centos.org> - 4.4.2-15.b1.el9.centos
+- Apply debranding changes
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 12:4.4.2-15.b1
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
