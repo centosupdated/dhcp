@@ -702,6 +702,9 @@ done
 %endif
 
 %changelog
+* Tue Sep 27 2022 CentOS Sources <bugs@centos.org> - 4.3.6-48.el8.centos
+- Apply debranding changes
+
 * Tue May 10 2022 Martin Osvald <mosvald@redhat.com> - 12:4.3.6-48
 - omshell: add support for hmac-sha512 algorithm (#2016248)
 
