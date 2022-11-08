@@ -16,7 +16,7 @@
 Summary:  Dynamic host configuration protocol software
 Name:     dhcp
 Version:  4.3.6
-Release:  47%{?dist}
+Release:  48%{?dist}
 # NEVER CHANGE THE EPOCH on this package.  The previous maintainer (prior to
 # dcantrell maintaining the package) made incorrect use of the epoch and
 # that's why it is at 12 now.  It should have never been used, but it was.
@@ -84,6 +84,7 @@ Patch48:  dhcp-bind-9.11.patch
 Patch49:  dhcp-detect-system-time-jumps.patch
 Patch50:  dhcp-key_algorithm.patch
 Patch51:  dhcp-statement_parser.patch
+Patch52:  dhcp-omshell-hmac-sha512-support.patch
 
 BuildRequires: autoconf
 BuildRequires: automake
@@ -364,6 +365,9 @@ rm bind/bind.tar.gz
 
 # https://bugzilla.redhat.com/show_bug.cgi?id=1963807
 %patch51 -p1
+
+# https://bugzilla.redhat.com/show_bug.cgi?id=2016248
+%patch52 -p1
 
 # Update paths in all man pages
 for page in client/dhclient.conf.5 client/dhclient.leases.5 \
@@ -698,8 +702,8 @@ done
 %endif
 
 %changelog
-* Tue May 10 2022 CentOS Sources <bugs@centos.org> - 4.3.6-47.el8.centos
-- Apply debranding changes
+* Tue May 10 2022 Martin Osvald <mosvald@redhat.com> - 12:4.3.6-48
+- omshell: add support for hmac-sha512 algorithm (#2016248)
 
 * Tue Dec 21 2021 Petr Menšík <pemensik@redhat.com> - 12:4.3.6-47
 - Rebuilt on a new side-tag (#2022715)
