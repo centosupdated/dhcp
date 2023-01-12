@@ -706,6 +706,9 @@ done
 %endif
 
 %changelog
+* Thu Jan 12 2023 CentOS Sources <bugs@centos.org> - 4.3.6-48.el8.centos.1
+- Apply debranding changes
+
 * Sun Nov 20 2022 Martin Osvald <mosvald@redhat.com> - 12:4.3.6-48.1
 - send back dhcp6.vendor-opts again (#2142025)
 
