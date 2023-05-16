@@ -714,6 +714,9 @@ done
 %endif
 
 %changelog
+* Tue May 16 2023 CentOS Sources <bugs@centos.org> - 4.3.6-49.el8.centos
+- Apply debranding changes
+
 * Tue Oct 11 2022 Martin Osvald <mosvald@redhat.com> - 12:4.3.6-49
 - Fix for CVE-2022-2928
 - Fix for CVE-2022-2929
