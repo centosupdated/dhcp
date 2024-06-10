@@ -18,7 +18,7 @@
 Summary:  Dynamic host configuration protocol software
 Name:     dhcp
 Version:  4.2.5
-Release:  83%{?dist}.1
+Release:  83%{?dist}.2
 # NEVER CHANGE THE EPOCH on this package.  The previous maintainer (prior to
 # dcantrell maintaining the package) made incorrect use of the epoch and
 # that's why it is at 12 now.  It should have never been used, but it was.
@@ -121,7 +121,6 @@ Patch78:  dhcp-system_time_changed.patch
 Patch79:  dhcp-close_file_in_noreplay.patch
 Patch80:  dhcp-resize_ldap_buffer.patch
 Patch81:  dhcp-statement_parser.patch
-Patch82:  dhcp-4.2.5-centos-branding.patch
 
 BuildRequires: autoconf
 BuildRequires: automake
@@ -474,7 +473,6 @@ rm -rf includes/isc-dhcp
 %patch80 -p1 -b .ldap-resize
 
 %patch81 -p1
-%patch82 -p1
 
 
 # Update paths in all man pages
@@ -757,8 +755,8 @@ done
 
 
 %changelog
-* Wed Jun 09 2021 CentOS Sources <bugs@centos.org> - 4.2.5-83.el7.centos.1
-- Roll in CentOS Branding
+* Wed May 22 2024 Stepan Broz <sbroz@redhat.com> - 12:4.2.5-83.2
+- Rebuild because of bind ABI changes related to CVE-2023-50387
 
 * Thu May 27 2021 Pavel Zhukov <pzhukov@redhat.com> - 12:4.2.5-83.1
 - Fix for CVE-2021-25217
